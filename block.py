@@ -13,7 +13,9 @@ class Block:
         return hashlib.sha256(block_string).hexdigest()
 
     def mine_block(self, difficulty):
-        # mine the block until the hash starts with a number of zeros equal to difficulty
+        # originally the block just contains the transactions info, and not ready to be on the chain
+        # mine the block means computing the hash based on the chain's requirement (here is the difficulty)
+        # once the hash is computed, the block is ready to be added to the chain
         target = '0' * difficulty
         while self.hash[:difficulty] != target:
             self.nonce += 1

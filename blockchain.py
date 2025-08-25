@@ -18,9 +18,17 @@ class BlockChain:
         return self.chain[-1] # current self.chain is a list
 
     def mine_pending_transactions(self, mining_reward_address):
+        # create a new block with the pending transactions
+        # mine the block to get the nonce and hash
+        # add the block to the chain
+        # reward the miner with the mining reward
+
         block = Block(time.time(), self.pending_transactions, self.get_last_block().hash)
         block.mine_block(self.difficulty)  # get the nonce and hash for the block
-        self.chain.append(block)
+        self.add_block(block)
+
+        # the original transactions are done,
+        # clear the pending transactions
         # reward the miner
         self.pending_transactions = [Transaction(None, mining_reward_address, self.mining_reward)]
 
